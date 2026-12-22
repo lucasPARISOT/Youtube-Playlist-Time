@@ -19,7 +19,7 @@ import updateDisplayedDuration from "./updateDisplayedDuration.ts";
  */
 const STABLE_DELAY = 1000;
 
-let stableTimer: string | number | NodeJS.Timeout | undefined
+let stableTimer: number
 let lastVideoCount = 0;
 
 function resetStableDOMTracking() {

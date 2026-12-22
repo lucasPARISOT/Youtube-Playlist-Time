@@ -3,7 +3,7 @@
  * UPDATE DISPLAY
  * ============================================================
  */
-
+ 
 import calculateTotalDuration from "./calculateTotalDuration.ts";
 import formatDuration from "./formatDuration.ts";
 import getInjectionTarget from "./getInjectionTarget.ts";

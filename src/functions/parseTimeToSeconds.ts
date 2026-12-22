@@ -11,29 +11,46 @@ function parseTimeToSeconds(text: string) {
     const parts =
         text.trim()
             .split(":")
-            .map(Number);
+            .map((part) => part.trim());
 
     if (
-        parts.length === 2 &&
-        !isNaN(parts[0]) &&
-        !isNaN(parts[1])
+        parts.length < 2 ||
+        parts.length > 3 ||
+        parts.some(
+            (part) =>
+                !/^\d+$/.test(part)
+        )
+    ) {
+        return 0;
+    }
+
+    const numbers =
+        parts.map(Number);
+
+    if (
+        numbers.length === 2 &&
+        numbers[0] >= 0 &&
+        numbers[1] >= 0 &&
+        numbers[1] <= 59
     ) {
         return (
-            parts[0] * 60 +
-            parts[1]
+            numbers[0] * 60 +
+            numbers[1]
         );
     }
 
     if (
-        parts.length === 3 &&
-        !isNaN(parts[0]) &&
-        !isNaN(parts[1]) &&
-        !isNaN(parts[2])
+        numbers.length === 3 &&
+        numbers[0] >= 0 &&
+        numbers[1] >= 0 &&
+        numbers[1] <= 59 &&
+        numbers[2] >= 0 &&
+        numbers[2] <= 59
     ) {
         return (
-            parts[0] * 3600 +
-            parts[1] * 60 +
-            parts[2]
+            numbers[0] * 3600 +
+            numbers[1] * 60 +
+            numbers[2]
         );
     }
 
